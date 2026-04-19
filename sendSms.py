@@ -15,12 +15,12 @@ def send_msg(password,phone):
 		account_sid = sms_Info[0]['account_sid_no']
 		auth_token =  sms_Info[0]['auth_token']
 		client = Client(account_sid, auth_token)
-		message='Welcome to Amarr Service Center Platform. Your password is : ' + password
-		prefix = '+1'
+		message='Welcome. Your password is : ' + password
+		prefix = '+91'
 		num=prefix + phone
 		message = client.messages.create(
 	                              body=message,
-	                              from_='+12058589412',
+	                              from_='',
 	                              to=num
 	                          )
 	return
