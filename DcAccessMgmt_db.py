@@ -112,7 +112,7 @@ def connectdcInfo_db():
   global con_dc_info
   global db_dc_info
   global col_dc_info
-  con_dc_info = MongoClient('mongodb+srv://Sourav:l9EG8ULwylphgjHS@nexusfieldservice.axvp7.mongodb.net/ASC_Cloud?retryWrites=true&w=majority')
+  con_dc_info = MongoClient('')
   db_dc_info = con_dc_info.ASC_Cloud
   col_dc_info = db_dc_info.dcbasic_info
 
