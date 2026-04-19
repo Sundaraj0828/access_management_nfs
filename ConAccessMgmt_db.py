@@ -140,7 +140,7 @@ def connect_con_info_db():
 
 
   col_kc = config['contractor']['COL_KEYCONTACT']
-  con_con_info = MongoClient('mongodb+srv://Sourav:l9EG8ULwylphgjHS@nexusfieldservice.axvp7.mongodb.net/Contractors_Db?retryWrites=true&w=majority')
+  con_con_info = MongoClient('')
   db_con_info = con_con_info.Contractors_Db
   col_con_info = db_con_info.Contractors_Basic_Info
   col_tech_info = db_con_info.technician_info
