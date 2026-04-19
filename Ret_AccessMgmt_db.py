@@ -109,7 +109,7 @@ def connect_ret_info_db():
   global con_ret_info
   global db_ret_info
   global col_ret_info
-  con_ret_info = MongoClient('mongodb+srv://Sourav:l9EG8ULwylphgjHS@nexusfieldservice.axvp7.mongodb.net/ASC_Cloud?retryWrites=true&w=majority')
+  con_ret_info = MongoClient('')
   db_ret_info = con_ret_info.ASC_Cloud
   col_ret_info = db_ret_info.retailer_info
 
