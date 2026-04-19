@@ -1,0 +1,58 @@
+{% extends "index.html" %}
+{% set userNameCurrent=  user %}
+{% block DC_editTemp %}
+<section id="section1" class="container-fluid">
+    <div class="row bg bg-lighta">
+        <form class="col-lg-2" action="{{url_for('dcWrapper')}}">
+            <div class="form-group">
+              <button class="btn btn-dark btn-sm" href=""><i class="fa fa-arrow-left" aria-hidden="true"></i>&nbsp;Go Back</button>
+              <!-- <a class="nav-link btn btn-dark btn-sm" href="{{url_for('conWrapper')}}"><i class="fa fa-arrow-left" aria-hidden="true"></i>&nbsp; Back</a> -->
+            </div>
+        </form>
+        <div class="sec_title">
+                <h6>UPDATE DATA TO DB  <i class="fa fa-refresh"></i></h6>
+        </div>
+    
+    {% for u in dclist %}
+    <form class="form-horizontal col-xs-12 col-lg-12 col-md-12 col-sm-12 mt-2" method="POST" action="{{url_for('update_dc_records')}}" id="dce" name="wform" >
+      <input type="hidden" class="form-control bg bg-light" id="id" placeholder="Id" value="{{u['_id']}}" name="id" >
+       <fieldset  class="row sec1">
+         <legend class="ml-3">Edit DC User</legend>
+           <div class="form-group col-lg-3 col-sm-12">
+              <select class="custom-select" id="DC_list" name="DC_list" value="{{org_id}}">
+                {% for d in dc_info_list %}
+                  <option value="{{d['Dc_number']}} - {{d['Dc_name']}}"{% if d['Dc_number'] == org_id %} selected {% endif %}>{{d['Dc_number']}} - {{d['Dc_name']}}</option>
+                {% endfor %}
+              </select>
+          </div>
+         <div class="form-group col-3">
+          <label>User Id</label>
+            <input type="email" class="form-control mb-1" id="uid" placeholder="User Id" value="{{u['user_id']}}" name="uid" required>
+         </div>         
+          <div class="form-group col-3">
+            <label>User type</label>
+            <input type="text" class="form-control mb-1"  mb-1="utype" placeholder="User type" value="{{u['user_type']}}" name="utype" pattern="[A-Za-z ]{1,40}" title="Please input valid user type" required>
+         </div>
+         <div class="col-lg-3"></div>
+          <div class="form-group col-3">
+            <label>First name</label>
+            <input type="text" class="form-control mb-1" id="fname" placeholder="First name" value="{{u['first_name']}}" name="fname" pattern="[A-Za-z]{1,40}" title="name must be between 40 characters(alphabets only)" required>
+         </div>
+         <div class="form-group col-3">
+          <label>Last name</label>
+            <input type="text" class="form-control mb-1" id="lname" placeholder="Last name" value="{{u['last_name']}}" name="lname" pattern="[A-Za-z]{1,40}" title="name must be between 40 characters(alphabets only)" required>
+         </div>
+         <div class="form-group col-3">
+          <label>Mobile number</label>
+            <input type="tel" class="form-control mb-1" id="phone" placeholder="Mobile number" value="{{u['user_contact']}}" name="phone" pattern="[1-9]{1}[0-9]{9}" title="please input 10 digit Mobile Number" required>        
+         </div>
+      </fieldset>
+      <div class="form-group col-lg-12 text-center m-4">
+         <button type="Submit" class="btn btn-primary">Update Info</button>
+      </div>
+      </div>
+   </form>
+   {% endfor %}
+   </div>
+</section>
+   {% endblock %}

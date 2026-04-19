@@ -1,0 +1,186 @@
+{% extends "index.html" %}
+{% set userNameCurrent=  user %}
+{% block ASC_formTemp %}
+
+<section id="top" class="container-fluid text-center bg bg-light border-double mt-4 pb-4 pt-4">
+    <div class="row">
+        <div class="col-lg-2 col-md-2 col-sm-6 col-xs-12 text-left">
+          <a href="#section1" class="btn btn-dark" data-toggle="collapse">Add User &nbsp;<i class="fa fa-plus"></i></a>
+        </div>
+      <form class="form-horizontal col-md-3 col-lg-3" method="POST" action="/search_asc_records/1">
+        <div class="row">
+            <div class="form-group mr-1">
+                <input type="tel" class="form-control" id="searchbynumber" placeholder="Mobile number" name="searchbynumber" pattern="[1-9]{1}[0-9]{9}" title="please input 10 digit Mobile Number" required>
+            </div>
+            <div class="form-group">
+                <button type="submit" class="btn btn-dark">Search</button>
+            </div>
+        </div>
+    </form>
+    <!-- First Name -->
+    <form class="form-horizontal col-md-3 col-lg-3" method="POST" action="/search_asc_records/2">
+      <div class="row">
+          <div class="form-group mr-1">
+            <input type="text" class="form-control" id="searchbyname" placeholder="First Name" name="searchbyname" pattern="[A-Za-z]{4,20}" title="name must be between 20 characters(alphabets only)" required>
+          </div>
+          <div class="form-group">
+          <button type="submit" class="btn btn-dark">Search</button>
+          </div>
+      </div>
+    </form>
+    <form class="col-lg-1">
+            <div class="form-group">
+                    <a class="nav-link btn btn-outline-dark btn-sm" href="{{url_for('AscWrapper')}}">View All</a>
+                </div>
+        </form>
+  </div><!-- Content Section -->
+  <section id="section1" class=" collapse container-fluid">
+      <div class="row bg bg-lighta">
+          <div class="sec_title">
+              <h6 >Access Management</h6>
+          </div>
+          <form class="form-horizontal col-xs-12 col-lg-12 col-md-12 col-sm-12 mt-2" method="POST" action="{{url_for('save_asc_records')}}" id="ascf" name="wform" >
+              <fieldset  class="row sec1">
+                  <legend align="left">Add Central Facility User</legend>
+                  <div class="row">
+                    <div class="form-group col-lg-3 col-sm-12">
+                      <label>Org Id</label>
+                       <input type="text" class="form-control mb-1" id="oid" placeholder="Org Id" name="oid" value="{{orgID}}" readonly="true">
+                    </div>
+                    <div class="form-group col-lg-3 col-sm-12">
+                      <label>Org Name</label>
+                       <input type="text" class="form-control mb-1" id="oname" placeholder="Org Name" name="oname" value="{{orgName}}" readonly="true">
+                    </div>
+                     <div class="form-group col-lg-3 col-sm-12">
+                       <label>User Id</label>
+                       <input type="email" class="form-control mb-1" id="uid" placeholder="User Id" name="uid" required>
+                    </div>
+                    
+                     <div class="form-group col-lg-3 col-sm-12">
+                       <label>User type</label>
+                       <input type="text" class="form-control mb-1" id="utype" placeholder="User type" name="utype" pattern="[A-Za-z ]{1,40}" title="Please input valid user type" required>
+                    </div>
+                    <div class="form-group col-lg-3 col-sm-12">
+                       <label>First name</label>
+                      <input type="text" class="form-control mb-1" id="fname" placeholder="First name" name="fname"  pattern="[A-Za-z]{1,40}" title="name must be between 15 characters(alphabets only)" required>
+                    </div>
+                    <div class="form-group col-lg-3 col-sm-12">
+                       <label>Last name</label>
+                      <input type="text" class="form-control mb-1" id="lname" placeholder="Last name" name="lname" pattern="[A-Za-z]{1,40}" title="name must be between 15 characters(alphabets only)" required>
+                    </div>
+                     <div class="form-group col-lg-3 col-sm-12">
+                       <label>Mobile number</label>
+                      <input type="tel" class="form-control mb-1" id="phone" placeholder="Mobile number" name="phone" pattern="[1-9]{1}[0-9]{9}" title="please input 10 digit Mobile Number" required>
+                    </div>
+                  </div>
+              </fieldset>
+              <div class="form-group col-lg-12 text-center m-4">
+                <button type="Submit" class="btn btn-primary">Add</button>
+              </div>
+                    </form>
+                
+            </div>
+        </section>
+</section>
+<!-- View table Section -->
+<section id="section2" class="bg bg-lighta">
+    <div class="sec_title">
+        <h6 id="select_txt">ASC &nbsp;<span class="badge badge-pill badge-secondary">{{count_user}}</span></h6>
+    </div>
+    <div class="col-lg-12 mt-4 pt-3">
+        <table id="select_txt1" class="table table-bordered">
+            <tr class="bg bg-dark text-light">
+                <th class="col-lg-1 text-center">Org Id</th>
+                <th class="col-lg-1 text-center">Org Name</th>
+                <th class="col-lg-1 text-center">User Type</th>
+                <th class="col-lg-3 text-center">User Id</th>
+                <th class="col-lg-1 text-center">Name</th>
+                <th class="col-lg-1 text-center">Mobile</th>
+                <th class="col-lg-4 text-center" >Action</th>
+            </tr>
+        {% for a in Asclist %}
+            <tr>
+                <td>{{a["org_id"]}}</td>
+                <td>{{a["org_name"]}}</td>
+                <td>{{a["user_type"]}}</td>
+                <td>{{a["user_id"]}}</td>
+                <td>{{a["first_name"]}}&nbsp;{{a["last_name"]}}</td>
+                <td>{{a["user_contact"]}}</td>
+              <td>
+              <form method="POST" action="/editAsc/{{a['_id']}}" class="" >
+               <div class="form-group ">
+                <button type="submit" class="btn btn-success btn-sm mr-1 d-inline float-left">Edit &nbsp;<i class="fa fa-pencil-square-o" aria-hidden="true"></i></button>
+              </div>
+            </form>
+            <button type="button" data-toggle="modal" data-target="#delete{{loop.index}}" class="btn btn-danger btn-sm d-inline mr-1 float-left">Delete &nbsp;<i class="fa fa-trash-o" aria-hidden="true"></i></button>
+
+            <button type="button" data-toggle="modal" data-target="#reset{{loop.index}}" class="btn btn-info btn-sm d-inline mr-1 float-left">Reset Password &nbsp;<i class="fa fa-refresh" aria-hidden="true"></i></button>
+
+            <!-- Modal For Delete -->
+              <div class="modal fade" id="delete{{loop.index}}" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered" role="document">
+                  <div class="modal-content">
+                    <div class="modal-header bg bg-secondary text-light">
+                      <h5 class="modal-title" id="exampleModalLongTitle">Delete</h5>
+                      <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true" class="text-light">&times;</span>
+                      </button>
+                    </div>
+                    <div class="modal-body">     
+                        <h5>Are you sure you want to delete this user?</h5>
+                        <form method="POST" action="/deleteAscUser/{{a['_id']}}" class="d-inline">
+                        <div class="form-group ">
+                            <button type="submit" class="btn btn-danger btn-sm d-inline mr-1 float-right">Confirm &nbsp;<i class="fa fa-check-circle" aria-hidden="true"></i></button>
+                        </div>
+                        </form>                        
+                    </div>
+                  </div>
+                </div>
+              </div>
+                <!-- Modal for reset -->
+                
+                <div class="modal fade" id="reset{{loop.index}}" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered" role="document">
+                  <div class="modal-content">
+                    <div class="modal-header bg bg-secondary text-light">
+                      <h5 class="modal-title" id="exampleModal">Reset</h5>
+                      <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true" class="text-light">&times;</span>
+                      </button>
+                    </div>
+                    <div class="modal-body">     
+                        <h5>Are you trying to reset the password?</h5>
+                        <form method="POST" action="/resetasc/{{a['_id']}}" class="d-inline">
+                        <div class="form-group ">
+                            <button type="submit" class="btn btn-info btn-sm d-inline mr-1 float-right">Confirm &nbsp;<i class="fa fa-check-circle" aria-hidden="true"></i></button>
+                        </div>
+                        </form>                        
+                    </div>
+                  </div>
+                </div>
+              </div>
+          </td>
+        </tr>
+
+    {% endfor %}
+  </table>
+</div>
+<div class="row">                    
+        <div class="col-lg-10 text-right">
+            <div id="pagination" class="m-3">
+                <ul class="pagination pagination-sm">
+                               
+                    <li class="page-item">
+                        {% for pagenum in range(totalPages) %}
+                            <form class="d-inline" method="POST" action="/ASC_page/{{pagenum}}/{{records_pages}}/{{search_code}}/{{search_term}}">
+                                <button type="submit" class="btn btn-dark btn-sm">{{pagenum+1}}</button>
+                            </form>
+                        {% endfor %}
+                    </li>                    
+                    <!-- <li class="page-item"><a class="btn btn-outline-dark btn-sm ml-1" href="#">Next</a></li> -->
+                </ul>
+            </div>
+        </div>
+</div>
+</section>
+{% endblock %}
